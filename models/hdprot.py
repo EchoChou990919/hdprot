@@ -285,7 +285,7 @@ class HDProt(nn.Module):
         non_special_mask = self.get_non_special_sym_mask(input_seq_ids)
         
         batch_size = non_special_mask.size(0)
-        cfg_size = batch_size // 6 # 1/6 for structure generation, 1/6 for sequence prediction, 4/6 for co-generation
+        cfg_size = batch_size // 5 # 1/5 for structure generation, 1/5 for sequence prediction, 3/5 for co-generation
 
         # --------------------------------------------------------------------------
         # preperations for the sequence track
@@ -297,7 +297,6 @@ class HDProt(nn.Module):
         )
         seq_t = init_seq_t.clone()
         if cfg_training:
-            # the first 1/6 for structure generation
             seq_t[:cfg_size] = num_seq_timesteps
         
         input_seq_ids_t, seq_loss_mask = list(
@@ -309,7 +308,6 @@ class HDProt(nn.Module):
         
         seq_weight = self.get_weight_coeff_by_masks(non_special_mask, seq_loss_mask, weighting=seq_reweighting)
         if cfg_training:
-            # the first 1/6 for structure generation
             seq_weight[:cfg_size] = 0.0
             seq_loss_mask[:cfg_size, ...] = False
         
@@ -317,14 +315,12 @@ class HDProt(nn.Module):
             comp_seq_ids = input_seq_ids.clone()
             comp_seq_loss_mask = (~seq_loss_mask)
             if cfg_training:
-                # the first 1/6 for structure generation
                 comp_seq_loss_mask[:cfg_size, ...] = True
             comp_seq_loss_mask = comp_seq_loss_mask & non_special_mask
             comp_seq_ids_t = comp_seq_ids.masked_fill(comp_seq_loss_mask, self.mask_id)
             comp_seq_weight = self.get_weight_coeff_by_masks(non_special_mask, comp_seq_loss_mask, weighting=seq_reweighting)
             
             if cfg_training:
-                # the first 1/6 for structure generation
                 comp_seq_weight[:cfg_size] = 0.0
                 comp_seq_loss_mask[:cfg_size, ...] = False
             
@@ -341,7 +337,6 @@ class HDProt(nn.Module):
         num_struct_timesteps = num_seq_timesteps
         struct_t = init_seq_t.clone()
         if cfg_training:
-            # the second 1/6 for sequence generation
             struct_t[cfg_size:cfg_size*2] = num_struct_timesteps
         
         input_struct_embeds_t, struct_loss_mask = list(
@@ -353,7 +348,6 @@ class HDProt(nn.Module):
         
         struct_weight = self.get_weight_coeff_by_masks(non_special_mask, struct_loss_mask, weighting=struct_reweighting)
         if cfg_training:
-            # the second 1/6 for sequence generation
             struct_weight[cfg_size:cfg_size*2] = 0.0
             struct_loss_mask[cfg_size:cfg_size*2, ...] = False
         
@@ -361,7 +355,6 @@ class HDProt(nn.Module):
             comp_struct_embeds = input_struct_embeds.clone()
             comp_struct_loss_mask = (~struct_loss_mask)
             if cfg_training:
-                # the second 1/6 for sequence generation
                 comp_struct_loss_mask[cfg_size:cfg_size*2, ...] = True
             comp_struct_loss_mask = comp_struct_loss_mask & non_special_mask
             comp_struct_embeds_t = self.struct_mask_token.repeat(comp_struct_loss_mask.shape[0], comp_struct_loss_mask.shape[1], 1).to(input_struct_embeds.dtype).clone()
@@ -369,7 +362,6 @@ class HDProt(nn.Module):
             comp_struct_weight = self.get_weight_coeff_by_masks(non_special_mask, comp_struct_loss_mask, weighting=struct_reweighting)
             
             if cfg_training:
-                # the second 1/6 for sequence generation
                 comp_struct_weight[cfg_size:cfg_size*2] = 0.0
                 comp_struct_loss_mask[cfg_size:cfg_size*2, ...] = False
             
