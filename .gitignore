@@ -1,0 +1,12 @@
+*.
+/data/cameo2022
+/data/pdb_date
+/data/foldseek-pdb
+/data/foldseek-swissprot
+/data/scaffolding_pdbs
+/src/salad
+/generation-results
+**/__pycache__
+*.egg-info/
+/checkpoints/**
+!checkpoints/.gitkeep

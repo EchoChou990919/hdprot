@@ -1,0 +1,59 @@
+defaults:
+  - _self_
+
+model:
+  fm: airkingbd/dplm_150m
+  
+  struct_token_dim: 20
+  hidden_size: 640
+  num_seq_diffusion_timesteps: 1000
+  num_struct_diffusion_timesteps: 1000
+  diffloss_w: 512
+  diffloss_d: 3
+  num_diffloss_sampling_steps: '100'
+  diffusion_batch_mul: 4
+
+  lora:
+    lora_rank: 128
+    lora_dropout: 0.1
+    lora_target_module: query,key,value,intermedia.dense,output.dense
+    modules_to_save: lm_head,esm.embeddings.word_embeddings
+    lora_alpha: 256
+
+train:
+  seed: 42
+  
+  num_workers: 16
+  recon_quality_file: "data/latent_recon_quality.csv"
+  latent_stats_file: "data/latent_distribution_stats.csv"
+  crop_longer_prot: true
+  
+  lora: false
+  from_scratch: false
+
+  parallel: true
+  batch_size: 48
+  total_epochs: 120
+  warmup_epochs: 5
+  complementary_masking: true
+  cfg_training: true
+  seq_reweighting: "linear"
+  struct_reweighting: "constant"
+  seq_struct_ratio: 0.2
+  opt_constant_only: false
+  lr_init: 1e-4
+  lr_min: 1e-5
+
+val:
+  ckpt_period: 10
+  eval_seq_lens: [100, 200, 300, 400, 500]
+  num_seqs: 100
+  seq_temp: 1.0
+  struct_temp: 0.6
+  sampling_strategy: "vanilla"
+  unmasking_strategy: "deterministic"
+  seq_cfg: 1.0
+  seq_cfg_schedule: "constant"
+  struct_cfg: 2.0
+  struct_cfg_schedule: "constant"
+  seqlen_iter_rate: 1
