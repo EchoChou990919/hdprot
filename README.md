@@ -23,12 +23,9 @@ pip install torch==2.2.0 torchvision==0.17.0 torchaudio==2.2.0 --index-url https
 pip install -e .
 ```
 
-<!-- Our pretrained model weights are available at [HD-Prot (155M)]() and [HD-Prot (670M)]().  --> 
-<!-- After downloading, please unzip  -->
-We will make the model weights publicly available once the paper is accepted. If you are interested now, feel free to contact me by email at [echo-yi.zhou@connect.polyu.hk](mailto:echo-yi.zhou@connect.polyu.hk).
-With the checkpoint files, please place them under the ```checkpoints``` folder. If you want to place them somewhere else, please adjust relevant setting, i.e., ```--ckpt_dir```, in the following commands accordingly.
-
-<!-- The directory structure should look like:
+Our pretrained model weights are available at [HD-Prot (155M)](https://connectpolyu-my.sharepoint.com/:u:/g/personal/24048486r_connect_polyu_hk/IQAhz7jK_GKtQL-GCJei3nREAdqK4iU3YCJOCk6pw3EwTNE) and [HD-Prot (670M)](https://connectpolyu-my.sharepoint.com/:u:/g/personal/24048486r_connect_polyu_hk/IQBog2uD-uthQ4DaECZX45JyAbyWpZ3UyRegyO2uysrEwj4). 
+After downloading, please unzip the checkpoint files and place them under the ```checkpoints``` folder. 
+The directory structure should look like:
 ```
 hdprot
   ├─ checkpoints
@@ -39,7 +36,8 @@ hdprot
       ├─ config.yaml
       └─ latest.pth
   ...
-``` -->
+```
+If you want to place them somewhere else, please adjust relevant setting, i.e., ```--ckpt_dir```, in the following commands accordingly.
 
 Additionally, we stand on the shoulder of the [salad protein autoencoder](https://github.com/mjendrusch/salad?tab=readme-ov-file#using-the-salad-protein-autoencoders). We provide an automatical script to install it under the ```src``` directory:
 ```
@@ -270,11 +268,12 @@ We sincerely thank the authors of these repositories for their invaluable work.
 ## Citation
 
 ```
-@article{zhou2025hd,
+@inproceedings{
+  zhou2026hdprot,
   title={HD-Prot: A Protein Language Model for Joint Sequence-Structure Modeling with Continuous Structure Tokens},
-  author={Zhou, Yi and Qu, Haohao and Liu, Yunqing and Lin, Shanru and Song, Le and Fan, Wenqi},
-  journal={arXiv preprint arXiv:2512.15133},
-  year={2025}
+  author={Yi Zhou and Haohao Qu and Yunqing LIU and Shanru Lin and Le Song and Wenqi Fan},
+  booktitle={32nd SIGKDD Conference on Knowledge Discovery and Data Mining - AI for Sciences Track},
+  year={2026},
 }
 ```
 
